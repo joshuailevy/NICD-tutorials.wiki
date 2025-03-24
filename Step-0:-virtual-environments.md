@@ -20,11 +20,11 @@ conda config --add channels bioconda
 conda config --add channels conda-forge
 ```
 
-Now we're ready to start installing the packages we need. Here, we should be able to get everything using
+Now we're ready to start installing the packages we want. Here, we should be able to get everything using
 
-```conda install minimap2 freyja```
+```conda install [package name] [another package name]```
 
-Which will install minimap2, freyja, and all of the associated dependencies (this may take a few minutes). In practice, you can always just find the conda installation page for you packages to find the specific install command you want [freyja install page](https://anaconda.org/bioconda/freyja). If you ever want to leave your "environment" you can simply type ```conda deactivate```. 
+Which will install the package of interest and all of the associated dependencies (this may take a few minutes). In practice, you can always just find the conda installation page for you packages to find the specific install command you want [git install page](https://anaconda.org/conda-forge/git). If you ever want to leave your "environment" you can simply type ```conda deactivate```. 
 
 Optional: Sometimes the default "solver" option is a bit slow for conda. You may want to try out the mamba solver instead, which can be installed using 
 ```
