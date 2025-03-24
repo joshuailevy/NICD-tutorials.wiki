@@ -1,0 +1,1 @@
+As public health researchers, we often first develop a script or pipeline, and then want use it whenever new data comes in. Fortunately, github has developed some nice functionality to support this. 
