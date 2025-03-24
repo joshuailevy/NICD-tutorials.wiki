@@ -2,7 +2,7 @@ As we develop our code we need a way to track changes and share our work with co
 
 To check that git is properly installed, try typing ```git``` into the terminal and press enter (you should see a series of options if things are working). Git includes a range of tools for tracking code development, but for the most part we'll be using a subset of them (clone, add, commit, push, and pull). 
 
-Usually we'll be working from a shared repository (also known as a repo) on github. To download the repo, navigate to the main page ([github.com/joshuailevy/NICD-tutorials](github.com/joshuailevy/NICD-tutorials) for this repository) and click on the green "Code" button. You'll see a link that pops up that is listed as "https". Copy this link. You'll then run the command
+Usually we'll be working from a shared repository (also known as a repo) on github. To download the repo, navigate to the main page ([github.com/joshuailevy/NICD-tutorials](https://github.com/joshuailevy/NICD-tutorials) for this repository) and click on the green "Code" button. You'll see a link that pops up that is listed as "https". Copy this link. You'll then run the command
 
 ```
 git clone abc
