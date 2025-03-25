@@ -1,3 +1,5 @@
+For this tutorial, we'll be practicing git related commands using the "command line". Although Windows does have a command line, nearly all computing in biology and public health requires access to a UNIX operating system or emulator. Windows users can install a linux subsystem (Ubuntu) by following [these directions](https://learn.microsoft.com/en-us/windows/wsl/install). Once installed, go ahead and open up a "terminal" or "command line" window. 
+
 Before we can start doing analyses, we'll first need to install a series of software packages. The most common way this is done is using conda, a package management system that enables creation of "virtual environments", which can be activated to enable use of desired packages. 
 
 If you have not yet installed or tried out conda or mamba, some details on how to [install](https://docs.anaconda.com/free/anaconda/install/) and [get started](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). Micromamba (my preferred configuration since it's way faster) install details are available [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). 
