@@ -14,7 +14,6 @@ There's lots of "trigger" options that can be selected for your use-case of inte
 Then, you'll want to specify the task you'd like to perform. To make a simple task that just prints out "Automated hello!", you'd add:
 ```
 jobs:
-
   say_hello_job:
     runs-on: ubuntu-latest
     steps:
