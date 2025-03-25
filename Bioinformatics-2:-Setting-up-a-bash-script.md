@@ -1,0 +1,1 @@
+While in principle we could manually run every single command at the command line, that would be very time consuming and subject to user error. Instead, we can put together a "script", a series of commands that operates on the data, that can take care of this task for us. 
