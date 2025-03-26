@@ -1,9 +1,12 @@
 After performing sequencing, we should have our data in fastq.gz (a compressed fastq file) format. This file type contains the raw sequencing reads that we will need to align to our reference genome, as well as information on the quality of each sequenced base. Note for paired end sequencing, we will often have two separate fastq.gz files for each run, corresponding to forward and reverse reads. 
 
+For this work, we will use SARS-CoV-2 sequencing data, specifically the example fastq files that are available in the [Code](https://github.com/joshuailevy/NICD-tutorials/) part of this repository. As a first check, we can get some basic stats out about each of the samples using the seqkit package:
 
-For this work, we will use SARS-CoV-2 sequencing data, and thus need to acquire the standard reference genome (Hu-1). This can be obtained via NCBI [here](https://www.ncbi.nlm.nih.gov/nuccore/1798174254) (note the send to option in the top right, click that, then file, which should offer you a fasta file output via the drop-down menu). Let's rename this file **NC_045512_Hu-1.fasta**.
+```seqkit stats myfile_R1_001.fastq.gz myfile_R2_001.fastq.gz```
 
-Using the terminal, we can perform the alignment step using a variety of tools including minimap2 and bwa. Example files for use in this script are available in the [Code](https://github.com/joshuailevy/NICD-tutorials/) part of this repository. This can be accomplished by running the command:
+This gives us basic information on the type of sequence quantity contained in each file. As a next step, we'll want to align these SARS-CoV-2 reads to the standard reference genome (Hu-1). This can be obtained via NCBI [here](https://www.ncbi.nlm.nih.gov/nuccore/1798174254) (note the send to option in the top right, click that, then file, which should offer you a fasta file output via the drop-down menu). Let's rename this file **NC_045512_Hu-1.fasta**.
+
+We can perform the alignment step using a variety of tools including minimap2 and bwa. This can be accomplished by running the command:
 
 ```minimap2 -ax sr NC_045512_Hu-1.fasta myfile_R1_001.fastq.gz myfile_R2_001.fastq.gz > myfile.sam ```
 
@@ -11,8 +14,8 @@ where r1 and r2 are the names of the forward and reverse read fastq files (somet
 
 ```minimap2 -ax sr NC_045512_Hu-1.fasta myfile_R1_001.fastq.gz myfile_R2_001.fastq.gz | samtools view -bS - > myfile.bam ```
 
-where the "|" symbol (called a "pipe") sends the output from the aligner to samtools view for compression into binary format, without requiring that we first save the file in the bulky SAM format. 
+where the "|" symbol (called a "pipe") sends the output from the aligner to samtools view for compression into binary format (bam), without requiring that we first save the file in the bulky SAM format. 
 
-These reads have been aligned, but they contain raw read information that we need to remove before performing analyses (sequencing primers and low quality bases, for example). To do this, we'll need to trim our reads. We'll do this using iVar, an amplicon sequencing package. Note that for metagenomic sequencing, a slightly different trimming procedure will be used. To perform trimming in iVar we first need to perform a sorting step:
+At this point we can take a look at the reads visually using [IGV](https://igv.org/download/html/oldtempfixForDownload.html), which will require an additional indexing step. This can be accomplished using samtools as well, using ```samtools index myfile.bam```.
 
-```samtools sort -o myfile.sorted.bam myfile.bam```
+
