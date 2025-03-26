@@ -31,3 +31,10 @@ Optional: Sometimes the default "solver" option is a bit slow for conda. You may
 conda install -n base conda-libmamba-solver
 conda config --set solver libmamba
 ```
+
+For the purposes of this tutorial, let's install a few useful packages using conda/mamba/micromamba (whatever you've chosen) within the activated environment:
+
+```
+conda install seqkit minimap2 ivar samtools
+```
+We'll go into more detail about these packages in the following sections. 
