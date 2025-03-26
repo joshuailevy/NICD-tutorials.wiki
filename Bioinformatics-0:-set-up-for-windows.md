@@ -1,0 +1,3 @@
+For this tutorial, we'll be practicing git related commands using the "command line". For users on UNIX operating systems, like Ubuntu or Mac OS, the command line can be accessed via the "terminal" app. Although Windows does have its own command line, nearly all computing in biology and public health requires access to a UNIX operating system or emulator. Windows now makes it easy for users can install a linux subsystem (Ubuntu) on their machine by following [these directions](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+Then go ahead and open up a "terminal" or "command line" window. For windows users, you'll need to click on the new Ubuntu icon to open the linux terminal. 
