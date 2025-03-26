@@ -1,6 +1,6 @@
 Before we can start doing analyses, we'll first need to install a series of software packages. The most common way this is done is using conda, a package management system that enables creation of "virtual environments", which can be activated to enable use of desired packages. 
 
-If you have not yet installed or tried out conda or mamba, some details on how to [install](https://docs.anaconda.com/free/anaconda/install/) and [get started](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). Micromamba (my preferred configuration since it's way faster) install details are available [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). 
+If you have not yet installed or tried out conda or mamba, some details on how to [install](https://docs.anaconda.com/free/anaconda/install/) and [get started](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html). **Micromamba** (my preferred configuration since it's way faster) install details are available [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). 
 
 To create an environment (which here we'll call "test"), you'll enter (if you're using mamba or micromamba, simply swap out conda for the package name in the command, e.g. conda -> micromamba). 
 
