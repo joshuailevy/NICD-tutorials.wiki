@@ -26,11 +26,14 @@ Now we're ready to start installing the packages we want. Here, we should be abl
 
 Which will install the package of interest and all of the associated dependencies (this may take a few minutes). In practice, you can always just find the conda installation page for you packages to find the specific install command you want [git install page](https://anaconda.org/conda-forge/git). If you ever want to leave your "environment" you can simply type ```conda deactivate```. 
 
+***
+
 Optional: Sometimes the default "solver" option is a bit slow for conda. You may want to try out the mamba solver instead, which can be installed using 
 ```
 conda install -n base conda-libmamba-solver
 conda config --set solver libmamba
 ```
+***
 
 For the purposes of this tutorial, let's install a few useful packages using conda/mamba/micromamba (whatever you've chosen) within the activated environment:
 
