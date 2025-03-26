@@ -1,10 +1,17 @@
 After performing sequencing, we should have our data in fastq.gz (a compressed fastq file) format. This file type contains the raw sequencing reads that we will need to align to our reference genome, as well as information on the quality of each sequenced base. Note for paired end sequencing, we will often have two separate fastq.gz files for each run, corresponding to forward and reverse reads. 
 
-For this work, we will use SARS-CoV-2 sequencing data, specifically the example fastq files that are available in the [Code](https://github.com/joshuailevy/NICD-tutorials/) part of this repository. As a first check, we can get some basic stats out about each of the samples using the seqkit package:
+For this work, we will use SARS-CoV-2 sequencing data, specifically the example fastq files that are available in the [Code](https://github.com/joshuailevy/NICD-tutorials/) part of this repository. As a first check, we can get some basic stats out about each of the samples using the seqkit package (you can replace "myfile" with the name of the file you're working with):
 
 ```seqkit stats myfile_R1_001.fastq.gz myfile_R2_001.fastq.gz```
 
-This gives us basic information on the type of sequence quantity contained in each file. As a next step, we'll want to align these SARS-CoV-2 reads to the standard reference genome (Hu-1). This can be obtained via NCBI [here](https://www.ncbi.nlm.nih.gov/nuccore/1798174254) (note the send to option in the top right, click that, then file, which should offer you a fasta file output via the drop-down menu). Let's rename this file **NC_045512_Hu-1.fasta**.
+This gives us basic information on the type of sequence quantity contained in each file.
+
+```
+file                          format  type  num_seqs     sum_len  min_len  avg_len  max_len
+fastqs/test1_R1_001.fastq.gz  FASTQ   DNA     97,470  14,717,970      151      151      151
+fastqs/test1_R2_001.fastq.gz  FASTQ   DNA     96,996  14,646,396      151      151      151
+```
+As a next step, we'll want to align these SARS-CoV-2 reads to the standard reference genome (Hu-1). This can be obtained via NCBI [here](https://www.ncbi.nlm.nih.gov/nuccore/1798174254) (note the send to option in the top right, click that, then file, which should offer you a fasta file output via the drop-down menu). Let's rename this file **NC_045512_Hu-1.fasta**.
 
 We can perform the alignment step using a variety of tools including minimap2 and bwa. This can be accomplished by running the command:
 
