@@ -1,9 +1,13 @@
-While in principle we could manually run every single command at the command line, that would be very time consuming and subject to user error. Instead, we often want to make "scripts" that contain each of these steps and can be run using bash (a command language for UNIX operating systems including Linux and Mac OS). These scripts allow for a lot of flexibility for our analyses, and can be used to run the same workflow on many samples. We define key variables for our analyses (or use the local filesystem) in order to supply necessary inputs to each command. A simple bash script to perform alignment to the reference would look like: 
+While in principle we could manually run every single command at the command line, that would be very time consuming and subject to user error. Instead, we often want to make "scripts" that contain each of these steps and can be run using bash (a command language for UNIX operating systems including Linux and Mac OS). These scripts allow for a lot of flexibility for our analyses, and can be used to run the same workflow on many samples. We define key variables for our analyses (or use the local filesystem) in order to supply necessary inputs to each command. 
 
+For the purposes of our example, we'll do a simple workflow to align SARS-CoV-2 sequencing reads to a reference. For paired-read sequencing data (i.e. separate forward and reverse reads) we can write the names of these files into our script as below:
 ```bash
 baseName="my-basename"
 r1="${baseName}_R1_001.fastq.gz"
 r2="${baseName}_R2_001.fastq.gz"
+```
+A simple bash script to perform alignment to the reference would look like: 
+```bash
 # perform alignment
 minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 | samtools view -bS - > "${baseName}.bam"
 ```
