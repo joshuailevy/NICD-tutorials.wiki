@@ -40,4 +40,8 @@ For the purposes of this tutorial, let's install a few useful packages using con
 ```
 conda install seqkit minimap2 ivar samtools
 ```
+
+```
+micromamba install seqkit minimap2 ivar samtools -c bioconda
+```
 We'll go into more detail about these packages in the following sections. 
