@@ -23,6 +23,6 @@ where r1 and r2 are the names of the forward and reverse read fastq files (somet
 
 where the "|" symbol (called a "pipe") sends the output from the aligner to samtools view for compression into binary format (bam), without requiring that we first save the file in the bulky SAM format. 
 
-At this point we can take a look at the reads visually using [IGV](https://igv.org/download/html/oldtempfixForDownload.html), which will require an additional indexing step. This can be accomplished using samtools as well, using ```samtools index myfile.bam```.
+At this point we can take a look at the reads visually using [IGV](https://igv.org/download/html/oldtempfixForDownload.html), which will require an additional sorting and indexing step. This can be accomplished using samtools as well, first using ``` samtools sort myfile.bam -o myfile.sorted.bam ``` to sort the reads, and then using ```samtools index myfile.sorted.bam```. Note, the ```-o``` indicates the name of the output file. 
 
 
