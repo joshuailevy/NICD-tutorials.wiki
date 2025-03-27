@@ -14,7 +14,7 @@ conda activate test
 If your environment has been activated, you should see "(test)" appear on the left-most part of your command line/terminal. 
 
 
-Next, you'll want to add some important "channels" that contain key bioinformatics packages to your conda installation:
+Next, (for conda users) you'll want to add some important "channels" that contain key bioinformatics packages to your conda installation:
 ```
 conda config --add channels bioconda
 conda config --add channels conda-forge
@@ -28,7 +28,7 @@ Which will install the package of interest and all of the associated dependencie
 
 ***
 
-Optional: Sometimes the default "solver" option is a bit slow for conda. You may want to try out the mamba solver instead, which can be installed using 
+Optional (conda users only): Sometimes the default "solver" option is a bit slow for conda. You may want to try out the mamba solver instead, which can be installed using 
 ```
 conda install -n base conda-libmamba-solver
 conda config --set solver libmamba
