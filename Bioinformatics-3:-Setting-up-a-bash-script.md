@@ -25,3 +25,8 @@ minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 | samtools view -bS - > "${baseName
 # sort the aligned reads
 
 samtools sort -o "${baseName}.sorted.bam" "${baseName}.bam"
+
+# index the aligned reads
+
+samtools index "${baseName}.sorted.bam"
+
