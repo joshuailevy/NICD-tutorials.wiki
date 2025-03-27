@@ -16,17 +16,16 @@ where the ```#``` symbol denotes a comment that is not processed by the machine.
 We can extend this further to contain all of the core functions described in the previous wiki page,  
 
 ```bash
-baseName="my-basename"
+baseName="fastqs/test1"
 r1="${baseName}_R1_001.fastq.gz"
 r2="${baseName}_R2_001.fastq.gz"
 # perform alignment
 minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 | samtools view -bS - > "${baseName}.bam"
 
 # sort the aligned reads
-
 samtools sort -o "${baseName}.sorted.bam" "${baseName}.bam"
 
 # index the aligned reads
-
 samtools index "${baseName}.sorted.bam"
+```
 
